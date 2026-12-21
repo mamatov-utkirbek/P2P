@@ -1,0 +1,241 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace BankingSystem
+{
+    internal class Program
+    {
+        private static List<Account> accounts = new List<Account>();
+        private static List<User> _users = new List<User>();
+        static void Main(string[] args)
+        {
+            _users.Add(new User("Eshmat", 200));
+            _users.Add(new User("Toshmat", 200));
+            _users.Add(new User("Vali", 500));
+            
+            accounts.Add(new Account("1000"));
+            accounts.Add(new Account("2000"));
+            accounts.Add(new Account("3000"));
+            accounts.Add(new Account("4000"));
+            accounts.Add(new Account("5000"));
+            accounts[0].StatusniOzgartirish("Frozen");
+            accounts[2].PulQoshish(5000);
+            
+            while (true)
+            {
+                MenyuniChiqarish(); 
+                if (int.TryParse(Console.ReadLine(), out int tanlov))
+                {
+                    switch (tanlov)
+                    {
+                        case 1:
+                            Console.WriteLine("Hisobvaraqlar bo‘limi.");
+                            HisobniQidirish();
+                            break;
+                        case 2:
+                            Console.WriteLine("Pul otkazmalar bolimi");
+                            PulOtkazish();
+                            break;
+                        case 3: 
+                            Console.WriteLine("To‘lovlar bo‘limi.");
+                            break;
+                        case 4:
+                            Console.WriteLine("Tranzaksiyalar tarixi.");
+                            break;
+                        case 5 :
+                            Console.WriteLine("Statusni ozgartirish bolimi");
+                            HisobniFaollashtirish();
+                            break;
+                        case 0 :
+                            Console.WriteLine("Dastur yakunlandi.");
+                            return;
+                        default:
+                            Console.WriteLine("Notogri tanlov");
+                            break;
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Xato kitdingiz qayta urinib koring");
+                }
+                
+               
+            }
+        }
+
+        static void HisobniQidirish()
+        {
+            Console.Write("Hisob raqamini kiriting: ");
+            string key = Console.ReadLine();
+            bool topildi = false;
+            for (int i = 0; i < accounts.Count; i++)
+            {
+                if (accounts[i].AccountNumber == key)
+                {
+                    topildi = true;
+                    Console.WriteLine($" ID: {accounts[i].Id}, Hisob: {accounts[i].AccountNumber }, Balance: {accounts[i].Balance}, Status: {accounts[i].Status}");
+                    break;
+                }
+            }
+            if (topildi==false)
+            {
+                Console.WriteLine("Bunday hisob mavjud emas");
+            }
+        }
+
+        static void MenyuniChiqarish()
+        {
+            Console.WriteLine("=============================");
+            Console.WriteLine("         BANK SYSTEM");
+            Console.WriteLine("=============================");
+            Console.WriteLine("1. Hisobvaraqalar");
+            Console.WriteLine("2. Pul otkazmalar");
+            Console.WriteLine("3. Tolovlar");
+            Console.WriteLine("4. Tranzaksiyalar tarihi");
+            Console.WriteLine("5. Hisobni faollashtirish");
+            Console.WriteLine("0. Chiqish");
+            Console.Write("Tanlang: ");
+        }
+        
+        static User XodimniQidirish()
+        {
+            Console.Write("Hodimni raqamini kiriting: ");
+            if (!int.TryParse(Console.ReadLine(), out int key))
+            {
+                Console.WriteLine("ID notogri kiritildi");
+                return null;
+            }
+            
+            for (int i = 0; i < _users.Count; i++)
+            {
+                if (_users[i].Id == key)
+                {
+                    Console.WriteLine($"ID: {_users[i].Id}, Ismi: {_users[i].Name}, Vazifasi: {_users[i].Role}");
+                    return _users[i];
+                }
+            }
+
+            return null;
+        }
+
+        static void HisobniFaollashtirish()
+        {
+
+            Account account = null;
+            User xodim = XodimniQidirish();
+            if (xodim == null)
+            {
+                Console.WriteLine("Xodim topilmadi");
+                return;
+            }
+
+            if (xodim.Role != 200)
+            {
+                Console.WriteLine("Sizga ozgartirish mumkin emas");
+                return;
+            }
+            Console.WriteLine("Hisob raqamini kiriting: ");
+            string accountNumber = Console.ReadLine();
+
+            for (int i = 0; i < accounts.Count; i++)
+            {
+                if (accounts[i].AccountNumber==accountNumber)
+                {
+                    account = accounts[i];
+                    break;
+                }
+            }
+
+            if (account == null)
+            {
+                Console.WriteLine("Bunday hisob mavjud emas");
+                return;
+            }
+
+            if (account.Status != "Frozen")
+            {
+                Console.WriteLine("Statusni ozartirish mumkin emas");return;
+            }
+
+            account.StatusniOzgartirish("Active");
+            Console.WriteLine("Hisob muvaffaqiyatli faollashtirildi");
+        }
+        static void PulOtkazish()
+        {
+            Console.Write("Yuboruvchi xisob: ");
+            string getsender =Console.ReadLine();
+            Console.Write("Qabul qiluvchi xisob: ");
+            string getreceiver = Console.ReadLine();
+            Console.Write("Mablag: ");
+            string getamount = Console.ReadLine();
+            decimal.TryParse(getamount, out decimal summ);
+            Account sender = null;
+            for (int i = 0; i < accounts.Count; i++)
+            {
+                if (accounts[i].AccountNumber==getsender)
+                {
+                    sender =accounts[i];
+                    break;
+                }
+            }
+
+            if (sender==null)
+            {
+                Console.WriteLine("Yuboruvchi mavjud emas");
+                return;
+            }
+
+            Account receiver = null;
+
+            for (int i = 0; i < accounts.Count; i++)
+            {
+                if (accounts[i].AccountNumber == getreceiver)
+                {
+                    receiver = accounts[i];
+                    break;
+                }
+            }
+
+            if (receiver == null)
+            {
+                Console.WriteLine("Qabul qiluvchi mavjud emas");
+                return;
+            }
+
+            if (sender.AccountNumber==receiver.AccountNumber)
+            {
+                Console.WriteLine("Hisoblar bir hil");
+                return;
+            }
+
+            if (sender.Status!="Active")
+            {
+                Console.WriteLine(" Hisob faol emas");
+                return;
+            }
+
+            if (receiver.Status=="Blocked")
+            {
+                Console.WriteLine("Hisob faol emas");
+                return;
+            }
+
+            if (summ <= 0)
+            {
+                Console.WriteLine("Yuborish mumkin emas");
+                return;
+            }
+
+            if (sender.Balance < summ)
+            {
+                Console.WriteLine("Balance pul yetarli emas");
+                return;
+            }
+            sender.PulYechish(summ);
+            receiver.PulQoshish(summ);
+            
+        }
+        
+    }
+    
+}
