@@ -17,39 +17,43 @@ public class Account
         yangiId++;
     }
 
-    public void PulQoshish(decimal summa)
+    public bool PulQoshish(decimal summa)
     {
         if (Status == "Blocked")
         {
             Console.WriteLine("Xisobdan foydalanish mumkin emas");
-            return;
+            return false;
         }
         if (summa > 0)
         {
             Balance += summa;
             Console.WriteLine("Muvafaqoyatli qoshildi");
+            return true;
         }
         else
         {
             Console.WriteLine("Mablag xato");
+            return false;
         }
     }
 
-    public void PulYechish(decimal summa)
+    public bool PulYechish(decimal summa)
     {
         if (Status != "Active")
         {
             Console.WriteLine("Xisobdan foydalanish mumkin emas");
-            return;
+            return false;
         }
         if(summa>0 && summa<=Balance)
         {
             Balance -= summa;
             Console.WriteLine("Pul muvafaqiyatli yechildi");
+            return true;
         }
         else
         {
             Console.WriteLine("Mablag yetarli emas");
+            return false;
         }
     }
 

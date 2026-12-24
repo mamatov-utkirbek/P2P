@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection.Metadata.Ecma335;
 
 namespace BankingSystem
 {
@@ -7,8 +9,11 @@ namespace BankingSystem
     {
         private static List<Account> accounts = new List<Account>();
         private static List<User> _users = new List<User>();
+        private static List<Transactions> _transactions = new List<Transactions>();
+        
         static void Main(string[] args)
         {
+            
             _users.Add(new User("Eshmat", 200));
             _users.Add(new User("Toshmat", 200));
             _users.Add(new User("Vali", 500));
@@ -20,6 +25,7 @@ namespace BankingSystem
             accounts.Add(new Account("5000"));
             accounts[0].StatusniOzgartirish("Frozen");
             accounts[2].PulQoshish(5000);
+            
             
             while (true)
             {
@@ -41,6 +47,7 @@ namespace BankingSystem
                             break;
                         case 4:
                             Console.WriteLine("Tranzaksiyalar tarixi.");
+                            TranzaksiyalarTarixi();
                             break;
                         case 5 :
                             Console.WriteLine("Statusni ozgartirish bolimi");
@@ -205,37 +212,94 @@ namespace BankingSystem
             if (sender.AccountNumber==receiver.AccountNumber)
             {
                 Console.WriteLine("Hisoblar bir hil");
+                _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber,summ,"Failed") );
+
                 return;
             }
 
             if (sender.Status!="Active")
             {
                 Console.WriteLine(" Hisob faol emas");
+                _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber,summ,"Failed") );
                 return;
             }
 
             if (receiver.Status=="Blocked")
             {
                 Console.WriteLine("Hisob faol emas");
+                _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber,summ,"Failed") );
                 return;
             }
 
             if (summ <= 0)
             {
                 Console.WriteLine("Yuborish mumkin emas");
+                _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber,summ,"Failed") );
+
                 return;
             }
 
             if (sender.Balance < summ)
             {
                 Console.WriteLine("Balance pul yetarli emas");
+                _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber,summ,"Failed") );
                 return;
             }
-            sender.PulYechish(summ);
-            receiver.PulQoshish(summ);
+
+            bool pulYechildi = sender.PulYechish(summ);
             
+            if (pulYechildi == false)
+            {
+                Console.WriteLine("Pul yechilmadi");
+                _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber, summ, "Failed"));
+                return;
+            }
+            
+            bool pulQoshildi = receiver.PulQoshish(summ);
+            
+            if (pulQoshildi == false)
+            {
+                Console.WriteLine("Pul qoshilmadi");
+                _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber, summ, "Failed"));
+                bool pulQaytarildi = sender.PulQoshish(summ);
+                if (pulQaytarildi==false)
+                {
+                    Console.WriteLine("Pulni qaytarish muvaffaqiyatsiz bo‘ldi");
+                    _transactions.Add(new Transactions(sender.AccountNumber,receiver.AccountNumber,summ,"RefundFailed" ));
+                    return;
+                }
+
+                if (pulQaytarildi==true)
+                {
+                    Console.WriteLine("Pul muvaffaqiyatli qaytarildi");
+                    _transactions.Add(new Transactions(sender.AccountNumber, receiver.AccountNumber, summ, "Returned"));
+                    return;
+                }
+            }
+
+            
+
+            _transactions.Add(new Transactions(sender.AccountNumber,receiver.AccountNumber,summ,"Success" ));
+            
+
         }
-        
+
+        static void TranzaksiyalarTarixi()
+        {
+            if (_transactions.Count == 0)
+            {
+                Console.WriteLine("Tranzaksiya mavjud emas");
+                return;
+            }
+
+            for (int i = 0; i < _transactions.Count; i++)
+            {
+                Console.WriteLine($"ID: {_transactions[i].Id} \nYuboruvchi xisob: {_transactions[i].SenderAccount} \nQabul qiluvchi xisob: {_transactions[i].ReceiverAccount} \nSumma: {_transactions[i].Amount} \nStatus: {_transactions[i].Status} \nVaqti: {_transactions[i].DateIn} ");
+            }
+        }
+
+
+
     }
     
 }
