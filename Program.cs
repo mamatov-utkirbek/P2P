@@ -44,6 +44,7 @@ namespace BankingSystem
                             break;
                         case 3: 
                             Console.WriteLine("To‘lovlar bo‘limi.");
+                            Tolovlar();
                             break;
                         case 4:
                             Console.WriteLine("Tranzaksiyalar tarixi.");
@@ -298,8 +299,81 @@ namespace BankingSystem
             }
         }
 
+        static void Tolovlar()
+        {
+            Console.WriteLine("Xizmat turlari: (1 — Mobil aloqa 2 — Internet 3 — Kommunal xizmatlar 0 — Orqaga qaytish) ");
+            bool togriKiritildi=int.TryParse(Console.ReadLine(), out int typePayment);
+            string tolov = "";
 
+            if (togriKiritildi == false)
+            {
+                Console.WriteLine("Notogrri kiritildi");
+                return;
+            }
+            
+            switch (typePayment)
+            {
+                case 1:
+                    tolov = "Mobil aloqa";
+                    break;
+                case 2:
+                    tolov = "Internet";
+                    break;
+                case 3:
+                    tolov = "Kommunal xizmatlar";
+                    break;
+                case 0:
+                    tolov = "Orqaga qaytish";
+                    break;
+                default:
+                    Console.WriteLine("Xato tanlov");
+                    return;
+            }
+            Console.WriteLine($"Tolov xizmati: {tolov}");
+            if (typePayment == 1)
+            {
+                Console.Write("Telefon raqamni kiriting: ");
+                string telNum = Console.ReadLine();
+                bool tekshirilganRaqam = string.IsNullOrEmpty(telNum);
+                if (tekshirilganRaqam)
+                {
+                    Console.WriteLine("Telefon raqam kritiladi");
+                    return;
+                }
+                Console.Write("Qancha pul yubormoqchisiz: ");
+                bool pul= decimal.TryParse(Console.ReadLine(), out decimal summ);
+                if (pul==false || summ<=0)
+                {
+                    Console.WriteLine("Summa xato");
+                    return;
+                }
 
+                Account account = null;
+                Console.Write("Xisob varaq raqamini kirinting: ");
+                string xisob = Console.ReadLine();
+                for (int i = 0; i < accounts.Count; i++)
+                {
+                    if (accounts[i].AccountNumber == xisob)
+                    {
+                        account = accounts[i];
+                        break;
+                    }
+                }
+
+                if (account == null)
+                {
+                    Console.WriteLine("Xato tanlov");
+                    return;
+                }
+
+                if (account.Status!="Active")
+                {
+                   Console.WriteLine("Xisobingiz faol emas");
+                   return;
+                }
+            }
+        }
+        
     }
     
 }
