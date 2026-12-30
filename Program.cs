@@ -7,25 +7,12 @@ namespace BankingSystem
 {
     internal class Program
     {
-        private static List<Account> accounts = new List<Account>();
         private static List<User> _users = new List<User>();
         private static List<Transactions> _transactions = new List<Transactions>();
-        
+        private static List<Card> _cards=new List<Card>();
+            
         static void Main(string[] args)
         {
-            
-            _users.Add(new User("Eshmat", 200));
-            _users.Add(new User("Toshmat", 200));
-            _users.Add(new User("Vali", 500));
-            
-            accounts.Add(new Account("1000"));
-            accounts.Add(new Account("2000"));
-            accounts.Add(new Account("3000"));
-            accounts.Add(new Account("4000"));
-            accounts.Add(new Account("5000"));
-            accounts[0].StatusniOzgartirish("Frozen");
-            accounts[2].PulQoshish(5000);
-            
             
             while (true)
             {
@@ -535,6 +522,40 @@ namespace BankingSystem
 
                 _transactions.Add(new Transactions(xisob, abonentHisobRaqami, summ, "Success", tanlov));
             }
+        }
+
+        static void KartaOchish()
+        {
+            Account account = null;
+            Console.Write("Karta xisobingizni kiriting: ");
+            string xisob = Console.ReadLine();
+            bool tekshirilgaRaqam = string.IsNullOrEmpty(xisob);
+            if (tekshirilgaRaqam == true)
+            {
+                Console.WriteLine("Xisob mavjud emas");
+                return;
+            }
+
+            for (int i = 0; i <accounts.Count; i++)
+            {
+                if (accounts[i].AccountNumber == xisob)
+                {
+                    account = accounts[i];
+                }
+            }
+
+            if (account == null)
+            {
+                Console.WriteLine("Xisob mavjud emas");
+                return;
+            }
+
+            if (account.Status != "Active")
+            {
+                Console.WriteLine("Ushbu xisobdan foydalana olmaysiz");
+                return;
+            }
+            
         }
         
     }

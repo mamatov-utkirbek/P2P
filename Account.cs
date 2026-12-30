@@ -8,9 +8,16 @@ public class Account
     public decimal Balance { get;private set; }
     public string  Status {  get; private set; }
 
-    public Account(string accountNumber)
+    public Account(string accountType)
     {
-        AccountNumber = accountNumber;
+        string prefix = "";
+        if (accountType=="Card")
+            prefix = "50700";
+        else
+        {
+           prefix = "20200";
+        }
+        AccountNumber = "";
         Balance = 0;
         Status = "Active";
         Id = yangiId;

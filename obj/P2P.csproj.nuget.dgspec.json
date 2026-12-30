@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Admin\\Desktop\\P2P\\P2P\\P2P.csproj": {}
+    "C:\\Users\\utkirbek.m\\RiderProjects\\P2P\\P2P.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Admin\\Desktop\\P2P\\P2P\\P2P.csproj": {
+    "C:\\Users\\utkirbek.m\\RiderProjects\\P2P\\P2P.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\P2P\\P2P\\P2P.csproj",
+        "projectUniqueName": "C:\\Users\\utkirbek.m\\RiderProjects\\P2P\\P2P.csproj",
         "projectName": "P2P",
-        "projectPath": "C:\\Users\\Admin\\Desktop\\P2P\\P2P\\P2P.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Admin\\Desktop\\P2P\\P2P\\obj\\",
+        "projectPath": "C:\\Users\\utkirbek.m\\RiderProjects\\P2P\\P2P.csproj",
+        "packagesPath": "C:\\Users\\utkirbek.m\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\utkirbek.m\\RiderProjects\\P2P\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\utkirbek.m\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
